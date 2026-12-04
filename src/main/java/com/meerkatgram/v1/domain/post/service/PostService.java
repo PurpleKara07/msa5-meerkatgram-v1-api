@@ -25,7 +25,6 @@ public class PostService {
         List<Post> pagination = postMapper.pagination(offset, limit+1);
         boolean hasNext = pagination.size() > limit;
 
-        PostPaginationResponseDTO postPaginationResponseDTO = new PostPaginationResponseDTO(pagination, page, hasNext);
-        return postPaginationResponseDTO;
+        return PostPaginationResponseDTO.from(hasNext ? pagination.subList(0, limit) : pagination, page, hasNext);
     }
 }

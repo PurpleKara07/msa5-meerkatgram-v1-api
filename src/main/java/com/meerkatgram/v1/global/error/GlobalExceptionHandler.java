@@ -1,0 +1,38 @@
+package com.meerkatgram.v1.global.error;
+
+import com.meerkatgram.v1.global.error.constant.CustomErrorCode;
+import com.meerkatgram.v1.global.response.GlobalResponseDTO;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
+import org.springframework.web.multipart.MultipartException;
+
+@Slf4j
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+    /*
+    *  유효성 관련 핸들링
+    */
+    @ExceptionHandler({
+        // @RequestBody DTO객체 내에서 유효성 체크 예외 발생시
+        MethodArgumentNotValidException.class,
+        // @PathVariable @RequestParam 선언한 제약조건 위반시
+        HandlerMethodValidationException.class,
+        // @RequestBody가 없거나 JSON양식이 잘못 되었을 시
+        HttpMessageNotReadableException.class,
+        // 형식이 잘못된 Multipart 요청에서 사용
+        MultipartException.class,
+        // Encoding이 깨졌거나, 파라미터의 개수 초과
+        org.apache.tomcat.util.http.InvalidParameterException.class
+    })  // 하나라도 걸리면 handle()메서드 실행
+    public ResponseEntity<GlobalResponseDTO<Void>> handle(Exception e){
+        log.debug(CustomErrorCode.INVALID_PARAMETER_ERROR.name(), e);
+        return ResponseEntity
+            .status(CustomErrorCode.INVALID_PARAMETER_ERROR.getHttpStatus())
+            .body(GlobalResponseDTO.error(CustomErrorCode.INVALID_PARAMETER_ERROR));
+    }
+}
