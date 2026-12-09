@@ -9,6 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MultipartException;
 
 @Slf4j
@@ -27,8 +28,11 @@ public class GlobalExceptionHandler {
         // 형식이 잘못된 Multipart 요청에서 사용
         MultipartException.class,
         // Encoding이 깨졌거나, 파라미터의 개수 초과
-        org.apache.tomcat.util.http.InvalidParameterException.class
-    })  // 하나라도 걸리면 handle()메서드 실행
+        org.apache.tomcat.util.http.InvalidParameterException.class,
+        // 컨트롤러 메서드의 파라미터에 전달된 값이 기대하는 타입으로 변환하지 못할경우 발생
+        MethodArgumentTypeMismatchException.class
+    })
+    // 하나라도 걸리면 handle()메서드 실행
     public ResponseEntity<GlobalResponseDTO<Void>> handle(Exception e){
         log.debug(CustomErrorCode.INVALID_PARAMETER_ERROR.name(), e);
         return ResponseEntity
