@@ -43,6 +43,7 @@ public class JwtAuthenticationFilter  extends OncePerRequestFilter {
      * 실제 필터에서 실행해야 할 로직을 작성
      */
     @Override
+    // 2
     protected void doFilterInternal(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull FilterChain filterChain)
         throws ServletException, IOException {
         // 헤더에서 Access Token 추출
