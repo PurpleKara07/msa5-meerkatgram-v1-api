@@ -45,6 +45,15 @@ public class CookieManager {
     }
 
     /**
+     * 리프래쉬 토큰 쿠키 제거(쿠키 생성할때 같은 쿠키명과 경로를 사용해야 제거가 가능)
+     * 기존의 쿠키를 새로운 쿠키정보로 덮어쓰기(유효시간 0초)
+     * @param response
+     */
+    public void removeRefreshToken(HttpServletResponse response){
+        this.addCookie(response, cookieProperties.refreshTokenName(), null, 0, "/api/auth/reissue-token");
+    }
+
+    /**
      * 쿠키를 설정하고 response에 추가
      * @param response
      * @param name      쿠키명
