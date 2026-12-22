@@ -29,7 +29,48 @@
 
     <select id="findById" resultMap="userResult">
         SELECT
-            id
+               id
+             , email
+             , password
+             , nickname
+             , provider
+             , role
+             , profile
+             , refresh_token
+             , is_withdraw
+             , withdrawn_at
+             , created_at
+             , updated_at
+             , deleted_at
+         FROM users
+        WHERE
+              deleted_at IS NULL
+          AND id = #{id}
+    </select>
+
+    <select id="findByEmailWithDeleted" resultMap="userResult">
+        SELECT
+               id
+             , email
+             , password
+             , nickname
+             , provider
+             , role
+             , profile
+             , refresh_token
+             , is_withdraw
+             , withdrawn_at
+             , created_at
+             , updated_at
+             , deleted_at
+         FROM users
+        WHERE
+              email = #{email}
+    </select>
+
+    <select id="findByNicknameWithDeleted" resultMap="userResult">
+        SELECT
+               id
              , email
              , password
              , nickname
@@ -44,9 +85,18 @@
              , deleted_at
         FROM users
         WHERE
-            deleted_at IS NULL
-          AND id = #{id}
+            nickname = #{nickname}
     </select>
+
+    <!--
+     useGeneratedKeys : DB에 자동생성키 기능 사용여부 AUTO_INCREAMENT
+     keyProperty : DB에서 생성된 PK값을 셋팅할 entity 객체의 필드명 AUTO_INCREAMENT
+     -->
+    <insert id="insert" parameterType="com.meerkatgram.v1.domain.user.entity.User" useGeneratedKeys="true" keyProperty="id">
+        INSERT
+          INTO users(email, password, nickname, provider, role, profile, is_withdraw, created_at, updated_at)
+        VALUES (#{email}, #{password}, #{nickname}, #{provider}, #{role}, #{profile}, #{isWithdraw}, NOW(), NOW())
+    </insert>
 
     <update id="updateRefreshToken">
         UPDATE users
